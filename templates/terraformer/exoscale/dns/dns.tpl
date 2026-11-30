@@ -12,6 +12,10 @@ provider "exoscale" {
 data "exoscale_domain" "dns_zone_{{ $resourceSuffix }}" {
   provider = exoscale.dns_{{ $resourceSuffix }}
   name     = "{{ .Data.DNSZone }}"
+
+  timeouts {
+    read = "12m"
+  }
 }
 
 {{ range $ip := .Data.RecordData.IP }}
@@ -26,6 +30,13 @@ data "exoscale_domain" "dns_zone_{{ $resourceSuffix }}" {
       content     = "{{ $ip.V4 }}"
       record_type = "A"
       ttl         = 300
+
+      timeouts {
+        create = "12m"
+        read   = "12m"
+        update = "12m"
+        delete = "12m"
+      }
     }
 
 {{- end }}
