@@ -53,6 +53,12 @@ resource "openstack_compute_instance_v2" "{{ $instanceResourceName }}" {
     "claudie-cluster:{{ $clusterName }}-{{ $clusterHash }}"
   ]
 
+  timeouts {
+    create = "12m"
+    update = "12m"
+    delete = "12m"
+  }
+
   user_data = <<-EOF
       #cloud-config
 
