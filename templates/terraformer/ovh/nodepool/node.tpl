@@ -58,6 +58,11 @@ resource "ovh_cloud_project_instance" "{{ $serverResourceName }}" {
     public = true
   }
 
+  timeouts {
+    create  = "12m"
+    default = "12m"
+  }
+
   user_data = <<-EOF
 #!/bin/bash
 {{ $bootstrapScript }}
