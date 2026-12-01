@@ -14,6 +14,9 @@ provider "oci" {
   private_key_path  = "{{ $specName }}"
   region            = "eu-frankfurt-1"
   alias             = "dns_oci_{{ $resourceSuffix }}"
+
+  # Retry a failed API call for at most 2m (the default for 429 responses is 10m).
+  retry_duration_seconds = 120
 }
 
 data "oci_dns_zones" "oci_zone_{{ $resourceSuffix }}" {
@@ -35,6 +38,12 @@ resource "oci_health_checks_ping_monitor" "oci_health_checks_{{ $resourceSuffix 
       "{{ $ip.V4 }}",
     {{- end }}
   ]
+
+  timeouts {
+    create = "12m"
+    update = "12m"
+    delete = "12m"
+  }
 }
 
 resource "oci_dns_steering_policy" "oci_steering_policy_{{ $resourceSuffix }}" {
@@ -81,6 +90,12 @@ resource "oci_dns_steering_policy" "oci_steering_policy_{{ $resourceSuffix }}" {
     rule_type = "LIMIT"
     default_count = "1"
   }
+
+  timeouts {
+    create = "12m"
+    update = "12m"
+    delete = "12m"
+  }
 }
 
 locals {
@@ -92,6 +107,12 @@ resource "oci_dns_steering_policy_attachment" "dns_steering_policy_attachment_{{
   domain_name        = "{{ $hostname }}.${data.oci_dns_zones.oci_zone_{{ $resourceSuffix }}.name}"
   steering_policy_id = oci_dns_steering_policy.oci_steering_policy_{{ $resourceSuffix }}.id
   zone_id            = local.matching_zone_{{ $resourceSuffix }}.id
+
+  timeouts {
+    create = "12m"
+    update = "12m"
+    delete = "12m"
+  }
 }
 
 output "{{ $clusterID }}_{{ $resourceSuffix }}" {
