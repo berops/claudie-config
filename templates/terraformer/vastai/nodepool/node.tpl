@@ -49,6 +49,13 @@
 resource "vastai_ssh_key" "{{ $sshKeyResourceName }}" {
   provider   = {{ $personalAlias }}
   public_key = file("./{{ $nodepool.Name }}")
+
+  # the provider has no create timeout for the ssh key
+  timeouts {
+    read   = "5m"
+    update = "12m"
+    delete = "12m"
+  }
 }
 
 # Each instance searches the marketplace when it is created and rents the cheapest offer
@@ -111,6 +118,13 @@ EOF
     inet_down           = { gte = 300 }
     limit               = {{ add (len $nodepool.Nodes) 5 }}
     order               = [["dph_total", "asc"]]
+  }
+
+  timeouts {
+    create = "12m"
+    read   = "5m"
+    update = "12m"
+    delete = "12m"
   }
 }
 
