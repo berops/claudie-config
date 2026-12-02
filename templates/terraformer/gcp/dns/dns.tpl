@@ -26,6 +26,12 @@ resource "google_compute_health_check" "gcp_health_check_{{ $resourceSuffix }}" 
     port = 65534
   }
   source_regions = ["europe-central2", "us-central1", "asia-northeast1"]
+
+  timeouts {
+    create = "12m"
+    update = "12m"
+    delete = "12m"
+  }
 }
 
 data "google_dns_managed_zone" "gcp_zone_{{ $resourceSuffix }}" {

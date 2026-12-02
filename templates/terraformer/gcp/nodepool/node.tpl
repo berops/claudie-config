@@ -38,6 +38,12 @@ resource "google_compute_address" "{{ $computeExternalIpResourceName }}" {
   provider      = google.nodepool_{{ $resourceSuffix }}
   name          = "{{ $computeExternalIpName }}"
   description   = "Managed by Claudie for cluster {{ $clusterName }}-{{ $clusterHash }}"
+
+  timeouts {
+    create = "12m"
+    update = "12m"
+    delete = "12m"
+  }
 }
 
 {{- $computeInstanceResourceName  := printf "%s_%s" $node.Name $resourceSuffix }}
@@ -205,6 +211,12 @@ EOF
   }
   {{-   end }}{{/* if $isWorkerNodeWithDiskAttached */}}
   {{- end }}{{/* if $isKubernetesCluster */}}
+
+  timeouts {
+    create = "12m"
+    update = "12m"
+    delete = "12m"
+  }
 }
 
 {{- if $isKubernetesCluster }}
@@ -229,6 +241,12 @@ resource "google_compute_disk" "{{ $computeDiskResourceName }}" {
   labels = {
     managed-by = "claudie"
     claudie-cluster = "{{ $clusterName }}-{{ $clusterHash }}"
+  }
+
+  timeouts {
+    create = "12m"
+    update = "12m"
+    delete = "12m"
   }
 }
 
