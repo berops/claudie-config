@@ -45,7 +45,9 @@ resource "azurerm_traffic_manager_profile" "traffic_manager_{{ $hostname }}_{{ $
 
   timeouts {
     create = "12m"
+    read   = "5m"
     update = "12m"
+    delete = "12m"
   }
 }
 
@@ -60,7 +62,9 @@ resource "azurerm_traffic_manager_profile" "traffic_manager_{{ $hostname }}_{{ $
 
     timeouts {
       create = "12m"
+      read   = "5m"
       update = "12m"
+      delete = "12m"
     }
   }
 {{- end }}
@@ -75,7 +79,9 @@ resource "azurerm_dns_cname_record" "record_{{ $hostname }}_{{ $resourceSuffix }
 
   timeouts {
     create = "12m"
+    read   = "5m"
     update = "12m"
+    delete = "12m"
   }
 }
 

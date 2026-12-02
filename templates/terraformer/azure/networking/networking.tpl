@@ -45,7 +45,9 @@ resource "azurerm_resource_group" "{{ $resourceGroupResourceName }}" {
 
   timeouts {
     create = "12m"
+    read   = "5m"
     update = "12m"
+    delete = "12m"
   }
 }
 
@@ -66,7 +68,9 @@ resource "azurerm_virtual_network" "{{ $virtualNetworkResourceName }}" {
 
   timeouts {
     create = "12m"
+    read   = "5m"
     update = "12m"
+    delete = "12m"
   }
 }
 
@@ -154,7 +158,9 @@ resource "azurerm_network_security_group" "{{ $networkSecurityGroupResourceName 
 
   timeouts {
     create = "12m"
+    read   = "5m"
     update = "12m"
+    delete = "12m"
   }
 }
 

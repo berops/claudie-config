@@ -22,7 +22,9 @@
 
 		timeouts {
 			create = "12m"
+			read   = "5m"
 			update = "12m"
+			delete = "12m"
 		}
 	}
 

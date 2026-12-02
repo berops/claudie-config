@@ -80,7 +80,9 @@ resource "azurerm_linux_virtual_machine" "{{ $virtualMachineResourceName }}" {
 
   timeouts {
     create = "12m"
+    read   = "5m"
     update = "12m"
+    delete = "12m"
   }
 
   {{- if $isLoadbalancerCluster }}
@@ -120,7 +122,9 @@ resource "azurerm_virtual_machine_extension" "{{ $virtualMachineExtensionResourc
 
   timeouts {
     create = "12m"
+    read   = "5m"
     update = "12m"
+    delete = "12m"
   }
 
   {{- if $isLoadbalancerCluster }}
@@ -237,7 +241,9 @@ resource "azurerm_managed_disk" "{{ $vmDiskResourceName }}" {
 
   timeouts {
     create = "12m"
+    read   = "5m"
     update = "12m"
+    delete = "12m"
   }
 }
 
@@ -250,7 +256,9 @@ resource "azurerm_virtual_machine_data_disk_attachment" "{{ $vmDiskAttachmentRes
 
   timeouts {
     create = "12m"
+    read   = "5m"
     update = "12m"
+    delete = "12m"
   }
 }
 

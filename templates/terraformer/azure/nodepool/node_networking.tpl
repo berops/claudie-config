@@ -28,7 +28,9 @@ resource "azurerm_subnet" "{{ $subnetResourceName }}" {
 
   timeouts {
     create = "12m"
+    read   = "5m"
     update = "12m"
+    delete = "12m"
   }
 }
 
@@ -39,9 +41,11 @@ resource "azurerm_subnet_network_security_group_association" "{{ $subnetNetworkS
   subnet_id                 = azurerm_subnet.{{ $subnetResourceName }}.id
   network_security_group_id = "{{ $nsgId }}"
 
-  # this resource has no update operation, so only create can be set
+  # this resource has no update operation, so no update timeout can be set
   timeouts {
     create = "12m"
+    read   = "5m"
+    delete = "12m"
   }
 }
 
@@ -65,7 +69,9 @@ resource "azurerm_public_ip" "{{ $publicIPResourceName }}" {
 
   timeouts {
     create = "12m"
+    read   = "5m"
     update = "12m"
+    delete = "12m"
   }
 }
 
@@ -94,7 +100,9 @@ resource "azurerm_network_interface" "{{ $networkInterfaceResourceName }}" {
 
   timeouts {
     create = "12m"
+    read   = "5m"
     update = "12m"
+    delete = "12m"
   }
 }
 
