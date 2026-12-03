@@ -8,7 +8,9 @@
 {{- $trafficManagerName := printf "tm%s" $sha256Hash }}
 
 provider "azurerm" {
-  features {}
+  features {
+    persist_id_on_create_before_polling_for_completion = true
+  }
   # azurerm >= 5.0 defaults to registering no resource providers ("none");
   # "core" keeps Microsoft.Compute/Network/Storage auto-registered, matching
   # the pre-5.0 behaviour.
