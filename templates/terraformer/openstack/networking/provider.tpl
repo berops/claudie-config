@@ -13,6 +13,9 @@ provider "openstack" {
   application_credential_secret = "{{ $.Data.Provider.GetOpenstack.ApplicationCredentialSecret }}"
   region                        = "{{ $rn.Region }}"
   alias                         = "networking_{{ $resourceSuffix }}"
+
+  # Retry an API call on connection errors and on 429 responses with a Retry-After header (the default is no retries).
+  max_retries = 2
 }
 
 {{- end }}{{/* range .Data.RegionNetwork */}}

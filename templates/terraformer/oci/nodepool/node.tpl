@@ -84,6 +84,12 @@ resource "oci_core_instance" "{{ $coreInstanceResourceName }}" {
     "Claudie-cluster" = "{{ $clusterName }}-{{ $clusterHash }}"
   }
 
+  timeouts {
+    create = "12m"
+    update = "12m"
+    delete = "12m"
+  }
+
   {{- if $isLoadbalancerCluster }}
   source_details {
     source_id               = "{{ $nodepool.Details.Image }}"
@@ -236,6 +242,12 @@ resource "oci_core_volume" "{{ $coreVolumeResourceName }}" {
     "Managed-by"      = "Claudie"
     "Claudie-cluster" = "{{ $clusterName }}-{{ $clusterHash }}"
   }
+
+  timeouts {
+    create = "12m"
+    update = "12m"
+    delete = "12m"
+  }
 }
 
 resource "oci_core_volume_attachment" "{{ $coreAttachedDiskResourceName }}" {
@@ -245,6 +257,11 @@ resource "oci_core_volume_attachment" "{{ $coreAttachedDiskResourceName }}" {
   volume_id       = oci_core_volume.{{ $coreVolumeResourceName }}.id
   display_name    = "{{ $coreAttachedDiskName }}"
   device          = "/dev/oracleoci/${var.{{ $varStorageDiskName }}}"
+
+  timeouts {
+    create = "12m"
+    delete = "12m"
+  }
 }
 
 {{-   end }}{{/* if $isWorkerNodeWithDiskAttached */}}

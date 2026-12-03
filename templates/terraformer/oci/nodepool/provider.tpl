@@ -11,4 +11,7 @@ provider "oci" {
   private_key_path  = "{{ $specName }}"
   region            = "{{ $region }}"
   alias             = "nodepool_{{ $resourceSuffix }}"
+
+  # Retry a failed API call for at most 2m (the default for 429 responses is 10m).
+  retry_duration_seconds = 120
 }

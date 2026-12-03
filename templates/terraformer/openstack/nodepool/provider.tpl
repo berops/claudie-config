@@ -12,4 +12,7 @@ provider "openstack" {
   application_credential_secret = "{{ $nodepool.Details.Provider.GetOpenstack.ApplicationCredentialSecret }}"
   region                        = "{{ $region }}"
   alias                         = "nodepool_{{ $resourceSuffix }}"
+
+  # Retry an API call on connection errors and on 429 responses with a Retry-After header (the default is no retries).
+  max_retries = 2
 }

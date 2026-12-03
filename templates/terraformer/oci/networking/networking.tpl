@@ -41,6 +41,12 @@ resource "oci_core_vcn" "{{ $coreVCNResourceName }}" {
     "Managed-by"      = "Claudie"
     "Claudie-cluster" = "{{ $clusterName }}-{{ $clusterHash }}"
   }
+
+  timeouts {
+    create = "12m"
+    update = "12m"
+    delete = "12m"
+  }
 }
 
 {{- $coreGatewayResourceName  := printf "claudie_gateway_%s"   $resourceSuffix }}
@@ -56,6 +62,12 @@ resource "oci_core_internet_gateway" "{{ $coreGatewayResourceName }}" {
   freeform_tags = {
     "Managed-by"      = "Claudie"
     "Claudie-cluster" = "{{ $clusterName }}-{{ $clusterHash }}"
+  }
+
+  timeouts {
+    create = "12m"
+    update = "12m"
+    delete = "12m"
   }
 }
 
@@ -140,6 +152,12 @@ resource "oci_core_default_security_list" "{{ $coreSecurityListResourceName }}" 
     "Managed-by"      = "Claudie"
     "Claudie-cluster" = "{{ $clusterName }}-{{ $clusterHash }}"
   }
+
+  timeouts {
+    create = "12m"
+    update = "12m"
+    delete = "12m"
+  }
 }
 
 {{- $coreRouteTableResourceName := printf "claudie_routes_%s" $resourceSuffix }}
@@ -157,6 +175,12 @@ resource "oci_core_default_route_table" "{{ $coreRouteTableResourceName }}" {
   freeform_tags = {
     "Managed-by"      = "Claudie"
     "Claudie-cluster" = "{{ $clusterName }}-{{ $clusterHash }}"
+  }
+
+  timeouts {
+    create = "12m"
+    update = "12m"
+    delete = "12m"
   }
 }
 

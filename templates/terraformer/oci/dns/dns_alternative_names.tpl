@@ -22,6 +22,12 @@
 			ttl    = 300
 			rdata  = "{{ $hostname }}.${data.oci_dns_zones.oci_zone_{{ $resourceSuffix }}.name}"
   		}
+
+		timeouts {
+			create = "12m"
+			update = "12m"
+			delete = "12m"
+		}
 	}
 	output "{{ $clusterID }}_{{ $escapedAlternativeName }}_{{ $resourceSuffix }}" {
 	  value = { "{{ $clusterID }}-{{ $alternativeName }}-endpoint" = oci_dns_rrset.{{ $recordResourceName }}.domain }

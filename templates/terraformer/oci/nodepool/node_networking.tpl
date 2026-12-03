@@ -37,4 +37,10 @@ resource "oci_core_subnet" "{{ $coreSubnetResourceName }}" {
     "Managed-by"      = "Claudie"
     "Claudie-cluster" = "{{ $clusterName }}-{{ $clusterHash }}"
   }
+
+  timeouts {
+    create = "12m"
+    update = "12m"
+    delete = "12m"
+  }
 }

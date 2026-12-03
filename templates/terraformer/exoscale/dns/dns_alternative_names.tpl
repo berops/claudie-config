@@ -16,6 +16,13 @@
         content     = "{{ $.Data.Hostname }}.{{ $.Data.DNSZone }}"
         record_type = "CNAME"
         ttl         = 300
+
+        timeouts {
+          create = "12m"
+          read   = "12m"
+          update = "12m"
+          delete = "12m"
+        }
     }
 
 	output "{{ $clusterID }}_{{ $escapedAlternativeName }}_{{ $resourceSuffix }}" {

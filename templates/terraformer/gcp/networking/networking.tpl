@@ -33,6 +33,12 @@ resource "google_compute_network" "{{ $computeNetworkResourceName }}" {
   name                    = "{{ $computeNetworkName }}"
   auto_create_subnetworks = false
   description             = "Managed by Claudie for cluster {{ $clusterName }}-{{ $clusterHash }}"
+
+  timeouts {
+    create = "12m"
+    update = "12m"
+    delete = "12m"
+  }
 }
 
 {{- $computeFirewallResourceName     := printf "firewall_%s"  $resourceSuffix }}
@@ -79,6 +85,12 @@ resource "google_compute_firewall" "{{ $computeFirewallResourceName }}" {
   source_ranges = [
     "0.0.0.0/0",
   ]
+
+  timeouts {
+    create = "12m"
+    update = "12m"
+    delete = "12m"
+  }
 }
 
 output "{{ $computeNetworkResourceName }}" {

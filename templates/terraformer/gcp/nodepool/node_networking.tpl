@@ -21,4 +21,10 @@ resource "google_compute_subnetwork" "{{ $computeSubnetResourceName }}" {
   network       = "{{ $networkSelfLink }}"
   ip_cidr_range = "{{ $computeSubnetCIDR }}"
   description   = "Managed by Claudie for cluster {{ $clusterName }}-{{ $clusterHash }}"
+
+  timeouts {
+    create = "12m"
+    update = "12m"
+    delete = "12m"
+  }
 }

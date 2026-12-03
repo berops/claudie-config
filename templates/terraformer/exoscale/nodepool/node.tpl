@@ -23,12 +23,23 @@ resource "exoscale_ssh_key" "{{ $sshKeyResourceName }}" {
   provider   = exoscale.nodepool_{{ $resourceSuffix }}
   name       = "{{ $sshKeyName }}"
   public_key = file("./{{ $nodepool.Name }}")
+
+  timeouts {
+    create = "12m"
+    read   = "12m"
+    update = "12m"
+    delete = "12m"
+  }
 }
 
 data "exoscale_template" "{{ $templateDataName }}" {
   provider = exoscale.nodepool_{{ $resourceSuffix }}
   zone     = "{{ $nodepool.Details.Region }}"
   name     = "{{ $nodepool.Details.Image }}"
+
+  timeouts {
+    read = "12m"
+  }
 }
 
 {{- range $node := $nodepool.Nodes }}
@@ -81,6 +92,13 @@ resource "exoscale_compute_instance" "{{ $serverResourceName }}" {
   labels = {
     "managed-by"      = "Claudie"
     "claudie-cluster" = "{{ $clusterName }}-{{ $clusterHash }}"
+  }
+
+  timeouts {
+    create = "12m"
+    read   = "12m"
+    update = "12m"
+    delete = "12m"
   }
 
   {{- if $isLoadbalancerCluster }}

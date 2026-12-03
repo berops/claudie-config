@@ -18,6 +18,13 @@ locals {
 resource "exoscale_security_group" "{{ $sgResourceName }}" {
   provider = exoscale.networking_{{ $resourceSuffix }}
   name     = "{{ $sgName }}"
+
+  timeouts {
+    create = "12m"
+    read   = "12m"
+    update = "12m"
+    delete = "12m"
+  }
 }
 
 resource "exoscale_security_group_rule" "icmp_{{ $resourceSuffix }}" {
@@ -28,6 +35,13 @@ resource "exoscale_security_group_rule" "icmp_{{ $resourceSuffix }}" {
   icmp_type         = 8
   icmp_code         = 0
   cidr              = "0.0.0.0/0"
+
+  timeouts {
+    create = "12m"
+    read   = "12m"
+    update = "12m"
+    delete = "12m"
+  }
 }
 
 resource "exoscale_security_group_rule" "ssh_{{ $resourceSuffix }}" {
@@ -38,6 +52,13 @@ resource "exoscale_security_group_rule" "ssh_{{ $resourceSuffix }}" {
   start_port        = local.claudie_ssh_port_{{ $resourceSuffix }}
   end_port          = local.claudie_ssh_port_{{ $resourceSuffix }}
   cidr              = "0.0.0.0/0"
+
+  timeouts {
+    create = "12m"
+    read   = "12m"
+    update = "12m"
+    delete = "12m"
+  }
 }
 
 resource "exoscale_security_group_rule" "wireguard_{{ $resourceSuffix }}" {
@@ -48,6 +69,13 @@ resource "exoscale_security_group_rule" "wireguard_{{ $resourceSuffix }}" {
   start_port        = 51820
   end_port          = 51820
   cidr              = "0.0.0.0/0"
+
+  timeouts {
+    create = "12m"
+    read   = "12m"
+    update = "12m"
+    delete = "12m"
+  }
 }
 
 {{- if $isKubernetesCluster }}
@@ -61,6 +89,13 @@ resource "exoscale_security_group_rule" "kube_api_{{ $resourceSuffix }}" {
   start_port        = 6443
   end_port          = 6443
   cidr              = "0.0.0.0/0"
+
+  timeouts {
+    create = "12m"
+    read   = "12m"
+    update = "12m"
+    delete = "12m"
+  }
 }
 
 {{-   end }}{{/* if $K8sHasAPIServer */}}
@@ -77,6 +112,13 @@ resource "exoscale_security_group_rule" "lb_{{ $role.Port }}_{{ $resourceSuffix 
   start_port        = {{ $role.Port }}
   end_port          = {{ $role.Port }}
   cidr              = "0.0.0.0/0"
+
+  timeouts {
+    create = "12m"
+    read   = "12m"
+    update = "12m"
+    delete = "12m"
+  }
 }
 
 {{-   end }}{{/* range $LoadBalancerRoles */}}
